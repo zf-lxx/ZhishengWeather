@@ -37,3 +37,13 @@ jobs:
       - name: 构建 Android 安装包
         if: inputs.task == '打包'
         run: ./gradlew assembleDebug assemblePublicRelease --no-daemon --stacktrace
+
+      - name: 上传 APK 产物
+        if: inputs.task == '打包'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZhishengWeather-tablet-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/publicRelease/*.apk
+          retention-days: 14
